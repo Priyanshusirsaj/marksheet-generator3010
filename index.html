@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marksheet Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="index.css"/>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="index.js"></script>
+</head>
+<body>
+    <div>
+    <div id="container">
+        <h1 id="heading">Marksheet Generator</h1>
+        <div id="secondDiv">
+            <form id="form">
+
+                <div id="inputLabel">
+                    <div id="first">
+                        <label>College Logo</label>
+                        <input type="file" accept="image/*" id="collegeLogo" class="resp"/>
+                    </div>
+
+                    <div id="first">
+                        <label>College Name</label>
+                        <input type="text" placeholder="N.M.D college Gondia" name="collegeName" id="collegeName" class="resp"/>
+                    </div>
+    
+                    <div id="first">
+                        <label>Address</label>
+                        <input type="text" placeholder="type college address with pin code" name="fatherName" id="addressInput" class="resp"/>
+                    </div>
+                </div>
+
+                <div id="inputLabel">
+                    <div id="first">
+                        <label>Student Image</label>
+                        <input type="file" accept="image/*" id="studentImg">
+                    </div>
+
+                    <div id="first">
+                        <label>Student's Name</label>
+                        <input type="text" placeholder="mr. Ben" name="CandidateName" id="studentName"/>
+                    </div>
+    
+                    <div id="first">
+                        <label>Father's Name</label>
+                        <input type="text" placeholder="mr. Tenition" name="fatherName" id="fatherName"/>
+                    </div>
+                </div>
+
+                <div id="inputLabel">
+                    <div id="first">
+                        <label>DOB</label>
+                        <input type="date" id="deathofBirth" placeholder="DOB" name="dob">
+                    </div>
+
+                    <div id="first">
+                        <label>Gender</label>
+                             <select  id="selectGender">
+                                        <option name="male">Male</option>
+                                        <option name="female">Female</option>
+                                        <option name="other">Other</option>
+                              </select>
+                    </div>
+    
+                    <div id="first">
+                        <label>Class</label>
+                        <input type="number" placeholder="Class" name="class" id="classNumber"/>
+                    </div>
+                    <div id="first">
+                        <label>Roll No.</label>
+                        <input type="number" placeholder="Roll Number" name="roll number" id="rollNumber"/>
+                    </div>
+                </div>
+                
+                
+             
+              <div id="btn">
+                <button id="addSubject" type="button">Add Subject +</button>
+            </div>
+
+            <div id="dynamicArea"></div>
+            <button id="btn2" type="button">
+                Generate Your Marksheet
+            </button>
+            </form>
+
+            <!-- <table  width="100%">
+                <tr>
+                    <th colspan="3" align="right">Total Marks &nbsp;</th>
+                    <td width="20%"> &nbsp;785</td>
+                </tr>
+
+                <tr>
+                    <th align="right" width="13%">Grade &nbsp;</th>
+                    <td align="right" width="50%">A+ &nbsp;</td>
+                    <th align="right">Percentage &nbsp;</th>
+                    <td> &nbsp;78%</td>
+                </tr>
+            </table> -->
+        </div>
+   <br><br>
+        <div id="secondDiv2">
+
+            <table width="100%">
+                <tr>
+                    <th width="170px">
+                        <img src="/assets/logo.png" width="130px" height="138px" id="logoPic"/>
+                    </th>
+                    <td width="80%" align="center">
+                        <h1 id="collegeNameInput">N.M.D college</h1>
+                        <span id="address">Natwarlal maniklal Dalal Arts and Commerce College </span>
+                    </td>
+                </tr>
+                <table width="100%">
+                <tr>
+                    <th width="170px" rowspan="4">
+                        <img src="/assets/marksheetimg.jpg" width="130px" id="studentPic" />
+                    </th>
+                           
+                 <tr> 
+                    <th width="19.0%"> Student's Name </th>
+                    <td id="name"> Mr. Ben</td>
+                    <th width="19.0%"> Father's Name </th>
+                    <td id="fName">Mr. Tenition</td>
+                </tr>
+
+                <tr> 
+                    <th> DOB </th>
+                    <td id="birthDate"> 00-00-0000</td>
+                    <th > Gender</th>
+                    <td id="gender">Male</td>
+                </tr>
+
+                <tr> 
+                    <th> Class</th>
+                    <td id="class">12th</td>
+                    <th > Roll No.</th>
+                    <td id="rollN">3010</td>
+                    
+                </tr>
+                </tr>
+            </table>
+
+            <table width="100%">
+                <tr align="center">
+                    <th colspan="3" width="30%">Subjects</th>
+                    <th colspan="">Full Marks</th>
+                    <th colspan="3" >Obtain Marks</th>
+                </tr>
+                <tbody id="createT">
+
+                </tbody>
+<!-- 
+                <tr align="center">
+                    <td colspan="3" >English</td>
+                    <td colspan="">100</td>
+                    <td colspan="3">95</td>
+                </tr>
+                  -->
+                    <tr>
+                        <th colspan="5" align="right">Total Marks &nbsp;</th>
+                        <td align="center" id="total-mark-td"> &nbsp;000</td>
+                    </tr>
+    
+                    <tr>
+                        <th align="right"colspan="2" >Grade &nbsp;</th>
+                        <td align="right" id="gradeTd" >A+ &nbsp;</td>
+                        <th align="right" colspan="2">Percentage &nbsp;</th>
+                        <td align="center" id="persentage"> &nbsp;00%</td>
+                    </tr>
+              
+            </table>
+
+            </table>
+            <div id="footer">
+                <h5>❗️ CodeWithPriyanshu | This Marksheet Generator Project Only Made For Study Purpose.</h5>
+                <small id="small">Commercial Or Illigal Purpose is Prohibited | All Right Reserved.</small>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>
